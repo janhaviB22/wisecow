@@ -1,0 +1,43 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: wisecow
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: wisecow
+  template:
+    metadata:
+      labels:
+        app: wisecow
+    spec:
+      containers:
+        - name: wisecow
+          image: janhavi2209/wisecow:latest
+          imagePullPolicy: Always
+          ports:
+            - containerPort: 4499
+              protocol: TCP
+          resources:
+            requests:
+              cpu: 100m
+              memory: 96Mi
+            limits:
+              cpu: 500m
+              memory: 256Mi
+
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: wisecow-service
+spec:
+  type: NodePort
+  selector:
+    app: wisecow
+  ports:
+    - port: 4499
+      targetPort: 4499
+      nodePort: 30499
+      protocol: TCP

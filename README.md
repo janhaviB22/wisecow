@@ -1,28 +1,143 @@
-# Cow wisdom web server
+# Wisecow - Kubernetes Deployment with HTTPS
 
-## Prerequisites
+## Project Overview
 
+Wisecow is a containerized web application deployed on Kubernetes with secure HTTPS communication using NGINX Ingress.
+
+The application displays random cow wisdom messages using Fortune and Cowsay.
+
+## Technologies Used
+
+- Ubuntu 24.04
+- Docker
+- Docker Hub
+- Kubernetes
+- Minikube
+- NGINX Ingress Controller
+- TLS/HTTPS
+- AWS EC2
+- GitHub Actions
+
+## Project Architecture
+
+```text
+GitHub Repository
+       |
+       v
+GitHub Actions CI/CD
+       |
+       v
+Docker Hub
+       |
+       v
+AWS EC2 - Ubuntu
+       |
+       v
+Kubernetes (Minikube)
+       |
+       v
+Wisecow Deployment
+       |
+       v
+Kubernetes Service
+       |
+       v
+NGINX Ingress Controller
+       |
+       v
+HTTPS / TLS
+       |
+       v
+Wisecow Application
 ```
-sudo apt install fortune-mod cowsay -y
+
+## Docker Setup
+
+Build Docker image:
+
+```bash
+docker build -t wisecow .
 ```
 
-## How to use?
+Run container:
 
-1. Run `./wisecow.sh`
-2. Point the browser to server port (default 4499)
+```bash
+docker run -d -p 4499:4499 wisecow
+```
 
-## What to expect?
-![wisecow](https://github.com/nyrahul/wisecow/assets/9133227/8d6bfde3-4a5a-480e-8d55-3fef60300d98)
+## Kubernetes Deployment
 
-# Problem Statement
-Deploy the wisecow application as a k8s app
+Apply deployment and service:
 
-## Requirement
-1. Create Dockerfile for the image and corresponding k8s manifest to deploy in k8s env. The wisecow service should be exposed as k8s service.
-2. Github action for creating new image when changes are made to this repo
-3. [Challenge goal]: Enable secure TLS communication for the wisecow app.
+```bash
+kubectl apply -f k8s/wisecow.yaml
+```
 
-## Expected Artifacts
-1. Github repo containing the app with corresponding dockerfile, k8s manifest, any other artifacts needed.
-2. Github repo with corresponding github action.
-3. Github repo should be kept private and the access should be enabled for following github IDs: nyrahul
+Apply Ingress:
+
+```bash
+kubectl apply -f k8s/ingress.yaml
+```
+
+Check pods:
+
+```bash
+kubectl get pods -A
+```
+
+Check services:
+
+```bash
+kubectl get services -A
+```
+
+## HTTPS Configuration
+
+- Ingress Controller: NGINX
+- Hostname: wisecow.local
+- TLS Secret: wisecow-tls
+- HTTPS Port: 30443
+
+TLS certificate is stored as a Kubernetes Secret. Private keys are excluded from Git.
+
+## GitHub Actions CI/CD
+
+Workflow:
+
+`.github/workflows/docker-build.yml`
+
+Docker Hub Image:
+
+`janhavi2209/wisecow:latest`
+
+Required GitHub Secrets:
+
+- DOCKER_USERNAME
+- DOCKER_PASSWORD
+
+## AWS EC2 Deployment
+
+The application is deployed on an AWS EC2 Ubuntu instance using Minikube and Kubernetes.
+
+## Deployment Verification
+
+The following configurations and tests were performed:
+
+- Kubernetes Deployment configured
+- Wisecow application deployed
+- Kubernetes Service configured
+- NGINX Ingress configured
+- TLS certificate configured
+- HTTPS response verified
+- Wisecow application response verified
+
+## Security
+
+- TLS private keys excluded from Git.
+- Docker Hub credentials stored using GitHub Secrets.
+- Kubernetes TLS Secret used for HTTPS termination.
+
+## Author
+
+Wisecow DevOps Deployment Project
+
