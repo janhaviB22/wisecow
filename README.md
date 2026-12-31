@@ -141,3 +141,22 @@ The following configurations and tests were performed:
 
 Wisecow DevOps Deployment Project
 
+
+## External HTTPS Verification
+
+The Wisecow application was successfully accessed externally from Windows PowerShell through the AWS EC2 public IP.
+
+- EC2 Public IP: 18.224.213.87
+- HTTPS Port: 30443
+- Hostname: wisecow.local
+- TCP Connectivity: Successful
+- HTTPS Response: HTTP 200 OK
+
+External HTTPS test command:
+
+```powershell
+curl.exe -k -I --resolve wisecow.local:30443:18.224.213.87 https://wisecow.local:30443/
+```
+Result: HTTP 200 OK
+
+Note: The test used -k, which skips certificate trust verification.
